@@ -1,0 +1,77 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+/* Foto en rectángulo redondeado con un borde lila desplazado detrás. */
+.foto {
+  position: relative;
+  width: min(100%, 26rem);
+  justify-self: center;
+}
+
+.foto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  translate: 14px 14px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+
+.foto img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 10%;
+  border-radius: 24px;
+  box-shadow: var(--sombra);
+}
+
+.description {
+  margin-top: 1.75rem;
+  color: var(--texto);
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.75;
+}
+
+.description p {
+  margin: 0 0 1rem;
+}
+
+.description strong {
+  color: #fff;
+}
+
+.intereses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intereses li {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(44, 182, 125, 0.12);
+  border: 1px solid rgba(44, 182, 125, 0.4);
+  color: #8fe3bf;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .foto {
+    width: min(70vw, 18rem);
+  }
+}

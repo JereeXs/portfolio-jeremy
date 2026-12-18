@@ -1,0 +1,91 @@
+<section class="proyectos">
+  <h1 class="titulo-pagina"><img src="/images/backgrounds/programing.png" alt="">Proyectos</h1>
+  <p class="subtitulo-pagina">Algunos trabajos en los que he participado.</p>
+
+  <div class="hero">
+
+    <div class="columna-izq">
+      <!-- [class.activo] resalta el proyecto que se está mostrando -->
+      <div class="opciones">
+        <button type="button" class="btn" [class.activo]="op === 'convergencia'" [attr.aria-pressed]="op === 'convergencia'" (click)="op='convergencia'">
+          <span><small>01</small> CONVERGENCIA CIRCULAR DIGITAL</span>
+          <img class="arrow" src="/images/backgrounds/arrow.png" alt="">
+        </button>
+
+        <button type="button" class="btn" [class.activo]="op === 'nyaboutique'" [attr.aria-pressed]="op === 'nyaboutique'" (click)="op='nyaboutique'">
+          <span><small>02</small> NYA BOUTIQUE</span>
+          <img class="arrow" src="/images/backgrounds/arrow.png" alt="">
+        </button>
+
+        <button type="button" class="btn" [class.activo]="op === 'minimarkStar'" [attr.aria-pressed]="op === 'minimarkStar'" (click)="op='minimarkStar'">
+          <span><small>03</small> MINIMARKET STAR</span>
+          <img class="arrow" src="/images/backgrounds/arrow.png" alt="">
+        </button>
+
+        <button type="button" class="btn" [class.activo]="op === 'augeWeb'" [attr.aria-pressed]="op === 'augeWeb'" (click)="op='augeWeb'">
+          <span><small>04</small> AUGE WEB</span>
+          <img class="arrow" src="/images/backgrounds/arrow.png" alt="">
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+      @switch (op) {
+        @case('convergencia') {
+          <section class="description">
+            <h2 class="subt"><img class="buttons" src="images/photos/convergencialogo.jpg" alt="">Convergencia Circular Digital</h2>
+            <p>Plataforma que guarda las respuestas de una evaluación de 30 preguntas en Supabase y genera un diagnóstico empresarial descargable en PDF.</p>
+            <div class="galeria">
+              <img class="img" src="images/photos/cdc01.png" alt="Diagnóstico de ejemplo de Convergencia Circular Digital">
+              <img class="img" src="images/photos/cdc02.png" alt="Perfil de convergencia y las nueve dimensiones">
+            </div>
+          </section>
+        }
+        @case('nyaboutique') {
+          <section class="description">
+            <h2 class="subt"><img class="buttons" src="/images/photos/nyaBoutique.png" alt="">NYA Boutique</h2>
+            <p>Sistema de caja con inventario compartido entre locales.</p>
+            <p>Cada venta descuenta las existencias en una sola transacción para evitar la doble venta de la última unidad.</p>
+            <!-- Cuando tengas las capturas en public/images/photos, quita el comentario:
+            <div class="galeria">
+              <img class="img" src="images/photos/nya01.png" alt="">
+              <img class="img" src="images/photos/nya02.png" alt="">
+            </div>
+            -->
+          </section>
+        }
+        @case('minimarkStar') {
+          <section class="description">
+            <h2 class="subt"><img class="buttons" src="/images/photos/miniStar.jpg" alt="">Minimarket Star</h2>
+            <p>Desarrollé un sistema en C++ para registrar las ventas y compras de una farmacia y controlar las existencias en almacén.</p>
+            <!-- Cuando tengas las capturas en public/images/photos, quita el comentario:
+            <div class="galeria">
+              <img class="img" src="images/photos/star01.png" alt="">
+              <img class="img" src="images/photos/star02.png" alt="">
+            </div>
+            -->
+            <div class="tech">
+              <span class="chip"><img class="icons" src="/images/backgrounds/desingfigma.png" alt="">Figma</span>
+            </div>
+          </section>
+        }
+        @case('augeWeb') {
+          <section class="description">
+            <!-- Cuando agregues images/photos/augeWeb.png, pon aquí el logo igual que en los otros proyectos -->
+            <h2 class="subt">Auge Web</h2>
+            <p>Trabajé en el prototipo de una interfaz de simulacros. La vista de resultados muestra la nota sobre 20 y el historial de intentos con datos de prueba.</p>
+            <!-- Cuando tengas las capturas en public/images/photos, quita el comentario:
+            <div class="galeria">
+              <img class="img" src="images/photos/auge01.png" alt="">
+              <img class="img" src="images/photos/auge02.png" alt="">
+            </div>
+            -->
+            <div class="tech">
+              <span class="chip"><img class="icons" src="/images/backgrounds/desingfigma.png" alt="">Figma</span>
+            </div>
+          </section>
+        }
+      }
+    </div>
+  </div>
+</section>

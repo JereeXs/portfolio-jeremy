@@ -1,0 +1,122 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 2rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.3rem;
+}
+
+/* Tarjeta del formulario */
+.form {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: linear-gradient(160deg, rgba(190, 184, 255, 0.1), rgba(255, 255, 255, 0.02) 60%);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+label {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--texto);
+}
+
+input,
+textarea {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--linea);
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font: 400 0.95rem Montserrat, sans-serif;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7d7f98;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--border);
+  box-shadow: 0 0 0 3px rgba(190, 184, 255, 0.2);
+}
+
+.form .boton {
+  margin-top: 1.5rem;
+  align-self: flex-start;
+}
+
+.nota {
+  margin: -0.4rem 0 1.25rem;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* Lista de redes como tarjetas */
+.redes {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.redes a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.redes a:hover,
+.redes a:focus-visible {
+  transform: translateX(4px);
+  border-color: var(--border);
+  background: var(--superficie-hover);
+}
+
+/* Fondo blanco para que el logo negro de GitHub se vea sobre el fondo oscuro */
+.icons {
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.redes span {
+  display: grid;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.redes strong {
+  font-size: 1rem;
+  color: #fff;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

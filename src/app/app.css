@@ -1,0 +1,168 @@
+:host {
+  --ancho: min(89%, 80rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  font-family: Montserrat, sans-serif;
+  color: #fff;
+  /* Angular sirve public/ desde la raíz. Dos luces suaves sobre el fondo dan profundidad. */
+  background:
+    radial-gradient(60rem 40rem at 0% 0%, rgba(127, 90, 240, 0.16), transparent 60%),
+    radial-gradient(50rem 35rem at 100% 100%, rgba(44, 182, 125, 0.09), transparent 60%),
+    url('/images/backgrounds/background.png') center / cover no-repeat;
+}
+
+/* Cabecera semitransparente: el contenido se ve borroso al pasar por debajo. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(40, 41, 62, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--linea);
+}
+
+.navheader {
+  width: var(--ancho);
+  margin-inline: auto;
+  padding-block: clamp(1rem, 1.8vw, 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.navheader a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo img {
+  width: 42px;
+  height: 42px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+}
+
+.logo div {
+  display: grid;
+  gap: 0.2rem;
+  text-transform: uppercase;
+}
+
+.logo strong {
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  letter-spacing: -0.02em;
+}
+
+.logo span {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--verde);
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Cada enlace es una "pastilla"; la página actual queda resaltada. */
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font-size: clamp(0.88rem, 1vw, 0.98rem);
+  font-weight: 500;
+  color: var(--texto);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  color: #fff;
+  background: var(--superficie-hover);
+}
+
+.menu a.activo {
+  color: #1b1b2b;
+  background: var(--acento);
+}
+
+.menu svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* El contenido ocupa la altura libre debajo del menú, incluso en páginas cortas. */
+.body {
+  flex: 1;
+  width: var(--ancho);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, min(5vw, 6vh), 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+router-outlet {
+  display: none;
+}
+
+.pie {
+  width: var(--ancho);
+  margin-inline: auto;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--linea);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 1050px) {
+  .navheader,
+  .menu ul {
+    justify-content: center;
+  }
+
+  .navheader {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 650px) {
+  .menu ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem;
+  }
+
+  .menu a {
+    justify-content: center;
+    padding: 0.5rem 0.4rem;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .menu svg {
+    display: none;
+  }
+}

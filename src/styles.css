@@ -1,1 +1,139 @@
-/* You can add global styles to this file, and also import other style files */
+/* Angular incluye Montserrat en la compilación de todas las páginas. */
+@import '../public/fonts/fonts.css';
+
+/* Paleta del portafolio: un solo lugar para cambiar los colores de todas las páginas. */
+:root {
+  --fondo: #28293e;
+  --superficie: rgba(255, 255, 255, 0.045);
+  --superficie-hover: rgba(255, 255, 255, 0.08);
+  --linea: rgba(190, 184, 255, 0.18);
+  --border: #beb8ff;
+  --acento: #beb8ff;
+  --verde: #2cb67d;
+  --texto: #e0e0ec;
+  --texto-suave: #a7a9be;
+  --radio: 16px;
+  --sombra: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+}
+
+/* Estilos compartidos por las páginas interiores. Inicio tiene su propio diseño en home.css. */
+.pagina {
+  max-width: 52rem;
+  margin-inline: auto;
+  color: var(--texto);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.pagina h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: white;
+}
+
+.pagina a {
+  color: var(--acento);
+  text-underline-offset: 0.25em;
+}
+
+.pagina a:hover,
+.pagina a:focus-visible {
+  color: white;
+}
+
+/* Título con ícono que usan Sobre mí, Habilidades, Proyectos y Contacto. */
+.titulo-pagina {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: #fff;
+}
+
+.titulo-pagina img {
+  width: clamp(40px, 3.6vw, 52px);
+  height: auto;
+  padding: 0.45rem;
+  border-radius: 14px;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+}
+
+.subtitulo-pagina {
+  margin: 0.6rem 0 0;
+  color: var(--texto-suave);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+}
+
+/* Botones de llamada a la acción (Inicio y Contacto). */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--acento);
+  font: 500 0.95rem Montserrat, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  transform: translateY(-2px);
+}
+
+.boton-principal {
+  background: var(--acento);
+  color: #1b1b2b;
+}
+
+.boton-principal:hover,
+.boton-principal:focus-visible {
+  background: #fff;
+  border-color: #fff;
+}
+
+.boton-secundario {
+  background: transparent;
+  color: var(--acento);
+}
+
+.boton-secundario:hover,
+.boton-secundario:focus-visible {
+  background: rgba(190, 184, 255, 0.12);
+}
+
+/* Cada página entra con un pequeño desvanecido al navegar. */
+app-root main > :not(router-outlet) {
+  animation: aparecer 0.45s ease both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

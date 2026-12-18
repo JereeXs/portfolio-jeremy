@@ -1,0 +1,213 @@
+:host {
+  display: block;
+}
+
+/* Dos mitades iguales mantienen el retrato a la izquierda y el texto a la derecha. */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.marco-retrato {
+  position: relative;
+  width: min(88%, 31rem);
+  justify-self: center;
+}
+
+.retrato {
+  /* El cuadrado se recorta en círculo. Ajusta el segundo porcentaje para centrar el rostro. */
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 4%;
+  border-radius: 50%;
+  outline: 1px solid var(--border);
+  outline-offset: 10px;
+  /* Brillo morado y verde detrás de la foto. */
+  box-shadow:
+    -30px -20px 80px -20px rgba(127, 90, 240, 0.55),
+    30px 30px 80px -25px rgba(44, 182, 125, 0.45);
+}
+
+.disponible {
+  position: absolute;
+  bottom: 8%;
+  right: -2%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgba(40, 41, 62, 0.85);
+  border: 1px solid var(--linea);
+  backdrop-filter: blur(8px);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--texto);
+  box-shadow: var(--sombra);
+}
+
+/* Punto verde que "late". */
+.disponible::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--verde);
+  box-shadow: 0 0 0 0 rgba(44, 182, 125, 0.7);
+  animation: latido 2s infinite;
+}
+
+@keyframes latido {
+  70% {
+    box-shadow: 0 0 0 8px rgba(44, 182, 125, 0);
+  }
+}
+
+.presentacion {
+  max-width: 39rem;
+  color: var(--texto);
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.7;
+}
+
+.presentacion p {
+  margin: 0;
+}
+
+.hand {
+  width: 32px;
+  height: auto;
+}
+
+.saludo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--acento);
+}
+
+/* clamp limita el tamaño del nombre en pantallas pequeñas y grandes. */
+#name {
+  margin: 0.5rem 0 0.35rem;
+  font-size: clamp(2.75rem, 5.5vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+  /* El nombre pasa de blanco a lila. */
+  background: linear-gradient(90deg, #fff 30%, var(--acento));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.presentacion .cargo {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--verde);
+}
+
+.presentacion p + p {
+  margin-top: 0.85rem;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.presentacion .confianza {
+  margin: 2.5rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--texto-suave);
+}
+
+/*CLIENTS*/
+.clientes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Contenedor de cada cliente */
+.cliente {
+  margin: 0;
+  text-align: center;
+}
+
+.cliente img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+  outline: 1px solid var(--linea);
+  outline-offset: 4px;
+  transition: transform 0.25s, outline-color 0.25s;
+}
+
+.cliente:hover img {
+  transform: translateY(-4px);
+  outline-color: var(--border);
+}
+
+.cliente figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+/*DEVICES */
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 2.75rem;
+  }
+
+  .marco-retrato {
+    width: min(68vw, 18rem);
+  }
+
+  .retrato {
+    outline-offset: 6px;
+  }
+
+  .disponible {
+    right: 50%;
+    bottom: -1.2rem;
+    transform: translateX(50%);
+    white-space: nowrap;
+    font-size: 0.78rem;
+  }
+
+  .presentacion {
+    text-align: center;
+  }
+
+  .saludo,
+  .acciones,
+  .clientes {
+    justify-content: center;
+  }
+
+  #name {
+    font-size: clamp(2.25rem, 11vw, 3.8rem);
+  }
+}

@@ -1,0 +1,87 @@
+<section class="habilidades">
+  <h1 class="titulo-pagina"><img src="/images/backgrounds/skills.png" alt="">Habilidades</h1>
+  <p class="subtitulo-pagina">Elige un área para ver las tecnologías que uso.</p>
+
+  <div class="hero">
+    <!-- Columna izquierda: ícono grande + botones -->
+    <div class="columna-izq">
+      <img
+        class="coding"
+        src="/images/backgrounds/coding.png"
+        alt=""
+      >
+
+      <!-- [class.activo] resalta el botón de la opción que se está mostrando -->
+      <div class="opciones">
+        <button type="button" class="btn" [class.activo]="op === 'backend'" [attr.aria-pressed]="op === 'backend'" (click)="op='backend'">
+          <span>DESARROLLO BACKEND</span>
+          <img class="arrow" src="/images/backgrounds/arrow.png" alt="">
+        </button>
+
+        <button type="button" class="btn" [class.activo]="op === 'fronted'" [attr.aria-pressed]="op === 'fronted'" (click)="op='fronted'">
+          <span>DESARROLLO FRONTEND</span>
+          <img class="arrow" src="/images/backgrounds/arrow.png" alt="">
+        </button>
+
+        <button type="button" class="btn" [class.activo]="op === 'designer'" [attr.aria-pressed]="op === 'designer'" (click)="op='designer'">
+          <span>DISEÑO UI/UX</span>
+          <img class="arrow" src="/images/backgrounds/arrow.png" alt="">
+        </button>
+      </div>
+    </div>
+
+    <!-- Columna derecha: contenido -->
+    <div class="content">
+      @switch (op) {
+        @case('backend') {
+          <section class="description">
+            <h2 class="subt">
+              <img class="buttons" src="/images/backgrounds/backend.png" alt="">
+              Desarrollo Backend
+            </h2>
+            <p>Desarrollo de APIs REST y gestión de base de datos</p>
+            <div class="tech">
+              <span class="chip"><img class="icons" src="/images/backgrounds/backpython.png" alt="">Python</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/backc.png" alt="">C#</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/backjava.png" alt="">Java</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/backnodejs.png" alt="">Node.js</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/backphp.png" alt="">PHP</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/backpostgresql.png" alt="">PostgreSQL</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/backmysql.png" alt="">MySQL</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/backsqlserver.png" alt="">SQL Server</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/backspring.png" alt="">Spring Boot</span>
+            </div>
+          </section>
+        }
+        @case('fronted') {
+          <section class="description">
+            <h2 class="subt">
+              <img class="buttons" src="/images/backgrounds/fronted.png" alt="">
+              Desarrollo Frontend
+            </h2>
+            <p>Creación de interfaces web interactivas y responsivas</p>
+            <div class="tech">
+              <span class="chip"><img class="icons" src="/images/backgrounds/fronthtml.png" alt="">HTML</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/frontcss.png" alt="">CSS</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/frontjavascript.png" alt="">JavaScript</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/frontangular.png" alt="">Angular</span>
+              <span class="chip"><img class="icons" src="/images/backgrounds/frontreact.png" alt="">React</span>
+            </div>
+          </section>
+        }
+        @case('designer') {
+          <section class="description">
+            <h2 class="subt">
+              <img class="buttons" src="/images/backgrounds/desing.png" alt="">
+              Diseño UI/UX
+            </h2>
+            <p>Diseño de interfaces y prototipos mediante Figma</p>
+            <div class="tech">
+              <span class="chip"><img class="icons" src="/images/backgrounds/desingfigma.png" alt="">Figma</span>
+            </div>
+          </section>
+        }
+      }
+    </div>
+  </div>
+</section>
