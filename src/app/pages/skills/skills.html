@@ -3,7 +3,6 @@
   <p class="subtitulo-pagina">Elige un área para ver las tecnologías que uso.</p>
 
   <div class="hero">
-    <!-- Columna izquierda: ícono grande + botones -->
     <div class="columna-izq">
       <img
         class="coding"
@@ -11,7 +10,6 @@
         alt=""
       >
 
-      <!-- [class.activo] resalta el botón de la opción que se está mostrando -->
       <div class="opciones">
         <button type="button" class="btn" [class.activo]="op === 'backend'" [attr.aria-pressed]="op === 'backend'" (click)="op='backend'">
           <span>DESARROLLO BACKEND</span>
@@ -30,7 +28,6 @@
       </div>
     </div>
 
-    <!-- Columna derecha: contenido -->
     <div class="content">
       @switch (op) {
         @case('backend') {
