@@ -1,0 +1,24 @@
+@font-face {
+    font-family:"Montserrat";
+    src: url("static/Montserrat-Light.ttf") format("truetype");
+    font-weight: 300;
+}
+
+@font-face{
+    font-family: "Montserrat";
+    src: url("static/Montserrat-Regular.ttf") format("truetype");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family:"Montserrat";
+    src: url("static/Montserrat-Medium.ttf") format("truetype");
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("static/Montserrat-Bold.ttf") format("truetype");
+    font-weight: 700;
+}
+
