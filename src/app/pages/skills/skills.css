@@ -1,8 +1,6 @@
+/* .hero, .opciones, .btn, .arrow, .tarjeta, .detalle, .subt, .tech y .chip están en src/styles.css */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: center;
+  --columnas: minmax(250px, 320px) minmax(0, 1fr);
   margin-top: 2rem;
 }
 
@@ -28,63 +26,12 @@
   }
 }
 
-/* Botones organizados y del mismo ancho */
-.opciones {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
+/* Aquí los textos son cortos: letra un poco más grande y en una sola línea. */
 .btn {
-  width: 100%;
-  height: 56px;
   padding: 0 0.9rem 0 1.25rem;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between; /* Texto a la izquierda, flecha fija a la derecha */
-  gap: 0.75rem;
-  background: var(--superficie);
-  border: 1px solid var(--linea);
-  border-radius: 14px;
-  color: var(--texto);
-  font: 500 0.88rem Montserrat, sans-serif;
+  font-size: 0.88rem;
   letter-spacing: 0.04em;
-  text-align: left;
   white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
-}
-
-.btn:hover,
-.btn:focus-visible {
-  background: var(--superficie-hover);
-  color: #fff;
-}
-
-/* Botón de la opción elegida */
-.btn.activo {
-  background: rgba(190, 184, 255, 0.14);
-  border-color: var(--border);
-  color: #fff;
-  box-shadow: inset 4px 0 0 var(--border);
-}
-
-/* Flecha dentro de los botones */
-.arrow {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-  flex-shrink: 0;
-  opacity: 0.55;
-  transition: transform 0.2s, opacity 0.2s;
-}
-
-.btn:hover .arrow,
-.btn.activo .arrow {
-  opacity: 1;
-  transform: translateX(3px);
 }
 
 /* Ícono dentro de la tarjeta derecha */
@@ -94,66 +41,11 @@
   display: block;
 }
 
-/* Tarjeta derecha: contenido alineado a la izquierda */
-.content {
-  width: 100%;
-}
-
-.description {
-  background: linear-gradient(160deg, rgba(190, 184, 255, 0.1), rgba(255, 255, 255, 0.02) 60%);
-  border: 1px solid var(--linea);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  box-sizing: border-box;
-  min-height: 260px;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  display: flex;
-  flex-direction: column;
+.detalle {
   justify-content: center;
-  gap: 0.9rem;
-  /* Se ejecuta cada vez que @switch muestra otra tarjeta. */
-  animation: entrar 0.35s ease both;
 }
 
-@keyframes entrar {
-  from {
-    opacity: 0;
-    transform: translateX(14px);
-  }
-}
-
-.subt {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 0;
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
-}
-
-.description p {
-  margin: 0;
-  color: var(--texto-suave);
-}
-
-.tech {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  margin-top: 0.5rem;
-}
-
-/* Cada tecnología: ícono + nombre */
 .chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.85rem 0.45rem 0.5rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.85rem;
-  font-weight: 500;
   transition: transform 0.2s, border-color 0.2s;
 }
 
@@ -162,17 +54,7 @@
   border-color: var(--border);
 }
 
-.icons {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-}
-
 @media (max-width: 800px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .coding {
     width: 150px;
   }

@@ -1,7 +1,6 @@
-/* Angular incluye Montserrat en la compilación de todas las páginas. */
 @import '../public/fonts/fonts.css';
 
-/* Paleta del portafolio: un solo lugar para cambiar los colores de todas las páginas. */
+/* PALLET*/
 :root {
   --fondo: #28293e;
   --superficie: rgba(255, 255, 255, 0.045);
@@ -10,8 +9,12 @@
   --border: #beb8ff;
   --acento: #beb8ff;
   --verde: #2cb67d;
+  --verde-background:rgba(44, 182, 125, 0.12);
+  --verde-border:rgba(44, 182, 125, 0.4);
+  --verde-suave:#8fe3bf;
   --texto: #e0e0ec;
   --texto-suave: #a7a9be;
+  --white: #FFF;
   --radio: 16px;
   --sombra: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
 }
@@ -21,7 +24,6 @@ body {
   background: var(--fondo);
 }
 
-/* Estilos compartidos por las páginas interiores. Inicio tiene su propio diseño en home.css. */
 .pagina {
   max-width: 52rem;
   margin-inline: auto;
@@ -35,7 +37,7 @@ body {
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   line-height: 1.1;
   letter-spacing: -0.04em;
-  color: white;
+  color: var(--white);
 }
 
 .pagina a {
@@ -45,10 +47,9 @@ body {
 
 .pagina a:hover,
 .pagina a:focus-visible {
-  color: white;
+  color: var(--white);
 }
 
-/* Título con ícono que usan Sobre mí, Habilidades, Proyectos y Contacto. */
 .titulo-pagina {
   display: flex;
   align-items: center;
@@ -58,7 +59,7 @@ body {
   line-height: 1.1;
   letter-spacing: -0.03em;
   font-weight: 700;
-  color: #fff;
+  color: var(--white);
 }
 
 .titulo-pagina img {
@@ -103,8 +104,8 @@ body {
 
 .boton-principal:hover,
 .boton-principal:focus-visible {
-  background: #fff;
-  border-color: #fff;
+  background: var(--white);
+  border-color: var(--white);
 }
 
 .boton-secundario {
@@ -115,6 +116,151 @@ body {
 .boton-secundario:hover,
 .boton-secundario:focus-visible {
   background: rgba(190, 184, 255, 0.12);
+}
+
+/* ---------- COMPONENTES COMPARTIDOS ENTRE PÁGINAS ---------- */
+
+/* Dos columnas que pasan a una en móvil. Cada página define su ancho con --columnas. */
+.hero {
+  display: grid;
+  grid-template-columns: var(--columnas, repeat(2, minmax(0, 1fr)));
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Tarjeta base (Habilidades, Proyectos y formulario de Contacto). */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, rgba(190, 184, 255, 0.1), rgba(255, 255, 255, 0.02) 60%);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+/* Se suma a .tarjeta para mostrar el detalle de la opción elegida. */
+.detalle {
+  min-height: 260px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  gap: 0.9rem;
+  /* Se ejecuta cada vez que @switch muestra otra tarjeta. */
+  animation: entrar 0.35s ease both;
+}
+
+.detalle p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+
+.subt {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+}
+
+.content {
+  width: 100%;
+}
+
+/* Lista de botones para elegir una opción (Habilidades y Proyectos). */
+.opciones {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.btn {
+  width: 100%;
+  min-height: 56px;
+  padding: 0.5rem 0.9rem 0.5rem 1.1rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Texto a la izquierda, flecha fija a la derecha */
+  gap: 0.75rem;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  color: var(--texto);
+  font: 500 0.82rem Montserrat, sans-serif;
+  letter-spacing: 0.03em;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--superficie-hover);
+  color: var(--white);
+}
+
+/* Botón de la opción elegida */
+.btn.activo {
+  background: rgba(190, 184, 255, 0.14);
+  border-color: var(--border);
+  color: var(--white);
+  box-shadow: inset 4px 0 0 var(--border);
+}
+
+/* Flecha dentro de los botones */
+.arrow {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.55;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn:hover .arrow,
+.btn.activo .arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+/* Tecnologías: ícono + nombre */
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem 0.45rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.chip .icons {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Cada página entra con un pequeño desvanecido al navegar. */

@@ -1,6 +1,5 @@
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  --columnas: minmax(0, 1.2fr) minmax(0, 0.8fr);
   align-items: start;
   gap: clamp(1.5rem, 4vw, 3rem);
   margin-top: 2rem;
@@ -11,15 +10,9 @@ h2 {
   font-size: 1.3rem;
 }
 
-/* Tarjeta del formulario */
+/* El formulario usa .tarjeta (global) */
 .form {
-  display: flex;
-  flex-direction: column;
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  background: linear-gradient(160deg, rgba(190, 184, 255, 0.1), rgba(255, 255, 255, 0.02) 60%);
-  border: 1px solid var(--linea);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
 }
 
 label {
@@ -35,7 +28,7 @@ textarea {
   border-radius: 12px;
   border: 1px solid var(--linea);
   background: rgba(0, 0, 0, 0.2);
-  color: #fff;
+  color:var(--white);
   font: 400 0.95rem Montserrat, sans-serif;
   resize: vertical;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -93,14 +86,13 @@ textarea:focus {
   background: var(--superficie-hover);
 }
 
-/* Fondo blanco para que el logo negro de GitHub se vea sobre el fondo oscuro */
 .icons {
   width: 44px;
   height: 44px;
   padding: 8px;
   box-sizing: border-box;
   border-radius: 12px;
-  background: #fff;
+  background:var(--white);
   object-fit: contain;
 }
 
@@ -112,11 +104,5 @@ textarea:focus {
 
 .redes strong {
   font-size: 1rem;
-  color: #fff;
-}
-
-@media (max-width: 800px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  color: var(--white);
 }
