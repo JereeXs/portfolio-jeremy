@@ -5,7 +5,6 @@
   margin-top: 2rem;
 }
 
-/* La lista de proyectos se queda visible al bajar por la tarjeta. */
 .columna-izq {
   position: sticky;
   top: 7.5rem;

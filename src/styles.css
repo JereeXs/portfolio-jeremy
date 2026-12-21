@@ -118,7 +118,7 @@ body {
   background: rgba(190, 184, 255, 0.12);
 }
 
-/* ---------- COMPONENTES COMPARTIDOS ENTRE PÁGINAS ---------- */
+/* Componentes compartidos */
 
 /* Dos columnas que pasan a una en móvil. Cada página define su ancho con --columnas. */
 .hero {

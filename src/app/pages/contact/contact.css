@@ -10,7 +10,6 @@ h2 {
   font-size: 1.3rem;
 }
 
-/* El formulario usa .tarjeta (global) */
 .form {
   padding: clamp(1.5rem, 3vw, 2.25rem);
 }
