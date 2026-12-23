@@ -50,6 +50,26 @@ textarea:focus {
   align-self: flex-start;
 }
 
+.form .boton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.trampa {
+  display: none;
+}
+
+/* Resultado del envío */
+.aviso {
+  margin: 1rem 0 0;
+  color: var(--verde-suave);
+  font-size: 0.95rem;
+}
+
+.aviso-error {
+  color: #ffb4b4;
+}
+
 .nota {
   margin: -0.4rem 0 1.25rem;
   color: var(--texto-suave);

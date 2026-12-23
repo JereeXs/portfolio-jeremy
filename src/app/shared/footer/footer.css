@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+.pie {
+  width: var(--ancho);
+  margin-inline: auto;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--linea);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}

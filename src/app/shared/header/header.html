@@ -1,0 +1,50 @@
+<header class="header">
+  <nav class="navheader" aria-label="Menú principal">
+    <a class="logo" routerLink="/" aria-label="Jaime Salazar, ir al inicio">
+      <img src="images/backgrounds/dev.png" alt="">
+      <div>
+        <strong>Jaime Salazar</strong>
+        <span>Jr. Full Stack Developer</span>
+      </div>
+    </a>
+    <div class="menu">
+      <ul>
+        <li>
+          <a
+            routerLink="/"
+            routerLinkActive="activo"
+            [routerLinkActiveOptions]="{ exact: true }"
+            ariaCurrentWhenActive="page"
+          >
+            <svg aria-hidden="true" focusable="false"><use href="icons/menu.svg#house"></use></svg>
+            Inicio
+          </a>
+        </li>
+        <li>
+          <a routerLink="/about" routerLinkActive="activo" ariaCurrentWhenActive="page">
+            <svg aria-hidden="true" focusable="false"><use href="icons/menu.svg#user"></use></svg>
+            Sobre mí
+          </a>
+        </li>
+        <li>
+          <a routerLink="/skills" routerLinkActive="activo" ariaCurrentWhenActive="page">
+            <svg aria-hidden="true" focusable="false"><use href="icons/menu.svg#brain"></use></svg>
+            Habilidades
+          </a>
+        </li>
+        <li>
+          <a routerLink="/projects" routerLinkActive="activo" ariaCurrentWhenActive="page">
+            <svg aria-hidden="true" focusable="false"><use href="icons/menu.svg#folder-kanban"></use></svg>
+            Proyectos
+          </a>
+        </li>
+        <li>
+          <a routerLink="/contact" routerLinkActive="activo" ariaCurrentWhenActive="page">
+            <svg aria-hidden="true" focusable="false"><use href="icons/menu.svg#contact"></use></svg>
+            Contacto
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>

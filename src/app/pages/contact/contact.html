@@ -6,19 +6,32 @@
 
   <div class="hero">
     <div class="colum-izq">
-      <form class="tarjeta form">
+      <form class="tarjeta form" (submit)="enviar($event)">
         <h2>Envíame un mensaje</h2>
 
         <label for="name">Nombre</label>
-        <input id="name" name="nameCliente" placeholder="Tu nombre" autocomplete="name" required>
+        <input id="name" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
 
         <label for="mail">Correo electrónico</label>
-        <input id="mail" name="mailCliente" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
+        <input id="mail" name="email" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
 
         <label for="msj">Mensaje</label>
-        <textarea id="msj" name="msjCliente" rows="6" placeholder="Escribe aquí tu mensaje" required></textarea>
+        <textarea id="msj" name="mensaje" rows="6" placeholder="Escribe aquí tu mensaje" required></textarea>
 
-        <button class="boton boton-principal" type="submit">Enviar mensaje</button>
+        <!-- Trampa para bots: las personas no la ven ni la marcan. -->
+        <input class="trampa" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button class="boton boton-principal" type="submit" [disabled]="estado() === 'enviando'">
+          {{ estado() === 'enviando' ? 'Enviando…' : 'Enviar mensaje' }}
+        </button>
+
+        <div role="status">
+          @if (estado() === 'enviado') {
+            <p class="aviso">¡Mensaje enviado! Te responderé pronto.</p>
+          } @else if (estado() === 'error') {
+            <p class="aviso aviso-error">No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por LinkedIn.</p>
+          }
+        </div>
       </form>
     </div>
 
