@@ -74,7 +74,11 @@
           "builder": "@angular/build:unit-test"
         },
         "deploy": {
-          "builder": "angular-cli-ghpages:deploy"
+          "builder": "angular-cli-ghpages:deploy",
+          "options": {
+            "baseHref": "/portfolio-jeremy.github.io/",
+            "repo": "https://github.com/JereeXs/portfolio-jeremy.github.io.git"
+          }
         }
       }
     }
